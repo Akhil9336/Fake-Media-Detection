@@ -1,0 +1,8 @@
+{
+  "name": "Truelens - Multi-Modal Fake Media Detection",
+  "description": "An advanced forensics platform powered by Gemini to detect fake news, AI-generated images, deepfake videos, and cloned audio with high precision and detailed explanations.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

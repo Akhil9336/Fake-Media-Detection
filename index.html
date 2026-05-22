@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truelens - Fake Media Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0E1117;
+            --primary-navy: #0B1C2D;
+            --primary-electric: #1F7AFF;
+            --secondary-cyan: #4ED7F1;
+            --success-neon: #2EFF9A;
+            --danger-soft: #FF5C5C;
+        }
+
+        /* Base Typography Mapping */
+        body, input, textarea, select { 
+            font-family: 'Inter', sans-serif;
+            font-weight: 400; /* Inter Regular */
+        }
+
+        .font-hero {
+            font-family: 'Satoshi', 'Inter', sans-serif;
+            font-weight: 700; /* Satoshi Bold */
+        }
+
+        .font-subheading {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500; /* Inter Medium */
+        }
+
+        .font-body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400; /* Inter Regular */
+        }
+
+        .font-button {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600; /* Poppins SemiBold */
+        }
+
+        .font-confidence {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700; /* JetBrains Mono */
+        }
+
+        /* Headers default to Satoshi-like weight if Satoshi is missing, Inter as fallback */
+        h1, h2, h3, h4, h5, h6 { 
+            font-family: 'Satoshi', 'Inter', sans-serif;
+            font-weight: 700;
+        }
+
+        button {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .glass { 
+            background: rgba(11, 28, 45, 0.6); 
+            backdrop-filter: blur(16px); 
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .hero-gradient { 
+            background: radial-gradient(circle at top right, rgba(31, 122, 255, 0.15), transparent 50%), 
+                        radial-gradient(circle at bottom left, rgba(78, 215, 241, 0.1), transparent 50%),
+                        #0E1117; 
+        }
+
+        .primary-btn-gradient {
+            background: linear-gradient(135deg, #0B1C2D 0%, #1F7AFF 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .primary-btn-gradient:hover {
+            background: linear-gradient(135deg, #122a42 0%, #358cff 100%);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes scanning {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(400%); }
+        }
+
+        /* Specialized Icon Animations */
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes pixelScan {
+            0% { transform: translateY(-50%); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(150%); opacity: 0; }
+        }
+
+        @keyframes timelinePulse {
+            0% { transform: scaleX(0); opacity: 0.8; }
+            100% { transform: scaleX(1); opacity: 0; }
+        }
+
+        @keyframes wavePulse {
+            0%, 100% { transform: scaleY(0.4); }
+            50% { transform: scaleY(1); }
+        }
+
+        @keyframes completePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes alertPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.8; }
+        }
+
+        @keyframes warningGlow {
+            0%, 100% { filter: drop-shadow(0 0 15px #FF5C5C); }
+            50% { filter: drop-shadow(0 0 35px #FF5C5C); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .scan-line {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #4ED7F1, transparent);
+            box-shadow: 0 0 20px #4ED7F1;
+            animation: scanning 2.5s ease-in-out infinite;
+        }
+
+        .animate-cursor {
+            animation: cursorBlink 1s step-end infinite;
+        }
+
+        .animate-pixel-scan {
+            animation: pixelScan 3s linear infinite;
+        }
+
+        .animate-timeline {
+            animation: timelinePulse 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+
+        .animate-wave {
+            animation: wavePulse 1.5s ease-in-out infinite;
+        }
+
+        .animate-complete-pulse {
+            animation: completePulse 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-alert-pulse {
+            animation: alertPulse 2s ease-in-out infinite;
+        }
+
+        .animate-warning-glow {
+            animation: warningGlow 3s ease-in-out infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0E1117;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1c2431;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2b384d;
+        }
+
+        .hover-card {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .hover-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.6), 0 0 30px 2px rgba(31, 122, 255, 0.1);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-[#0E1117] text-slate-100 min-h-screen antialiased overflow-x-hidden font-body">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
